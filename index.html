@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HANATECH – iP2MS Smart Manufacturing Solutions</title>
+  <style>
+    /* ── Reset & Base ─────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy:   #1A3557;
+      --blue:   #2E75B6;
+      --light:  #D0E4F5;
+      --accent: #E8531F;
+      --teal:   #00BCD4;
+      --white:  #FFFFFF;
+      --gray:   #F4F7FB;
+      --dark:   #1a1a2e;
+      --text:   #333333;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; color: var(--text); background: var(--white); }
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; }
+
+    /* ── NAV ──────────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 1000;
+      background: var(--navy); padding: 0 5%;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px; box-shadow: 0 2px 12px rgba(0,0,0,.35);
+    }
+    .nav-logo { font-size: 1.5rem; font-weight: 800; color: var(--white); letter-spacing: 2px; }
+    .nav-logo span { color: var(--teal); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { color: #cce; font-size: .9rem; font-weight: 500; transition: color .2s; }
+    .nav-links a:hover { color: var(--teal); }
+
+    /* ── HERO ─────────────────────────────────────── */
+    #home {
+      min-height: 100vh; padding-top: 64px;
+      background: linear-gradient(135deg, var(--navy) 0%, #0d2137 50%, #162d45 100%);
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+    }
+    #home::before {
+      content: ''; position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%232E75B6' fill-opacity='0.08'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .hero-content { position: relative; z-index: 1; text-align: center; max-width: 800px; padding: 2rem; }
+    .hero-badge {
+      display: inline-block; background: rgba(0,188,212,.15); border: 1px solid var(--teal);
+      color: var(--teal); padding: .4rem 1.2rem; border-radius: 50px; font-size: .85rem;
+      letter-spacing: 1px; margin-bottom: 1.5rem; text-transform: uppercase;
+    }
+    .hero-content h1 {
+      font-size: clamp(2rem, 5vw, 3.4rem); font-weight: 800; color: var(--white);
+      line-height: 1.15; margin-bottom: 1rem;
+    }
+    .hero-content h1 span { color: var(--teal); }
+    .hero-content p { font-size: 1.1rem; color: #a0b8d0; max-width: 620px; margin: 0 auto 2rem; line-height: 1.7; }
+    .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--teal); color: var(--white); padding: .85rem 2rem;
+      border-radius: 6px; font-weight: 700; font-size: .95rem;
+      transition: background .2s, transform .2s;
+    }
+    .btn-primary:hover { background: #00a5ba; transform: translateY(-2px); }
+    .btn-secondary {
+      border: 2px solid rgba(255,255,255,.3); color: var(--white);
+      padding: .85rem 2rem; border-radius: 6px; font-weight: 600; font-size: .95rem;
+      transition: border-color .2s, transform .2s;
+    }
+    .btn-secondary:hover { border-color: var(--teal); transform: translateY(-2px); }
+
+    /* hero stats strip */
+    .hero-stats {
+      display: flex; justify-content: center; gap: 3rem; flex-wrap: wrap;
+      margin-top: 3.5rem; padding-top: 2.5rem;
+      border-top: 1px solid rgba(255,255,255,.1);
+    }
+    .stat { text-align: center; }
+    .stat-num { font-size: 2.2rem; font-weight: 800; color: var(--teal); }
+    .stat-label { font-size: .8rem; color: #8ba5bf; text-transform: uppercase; letter-spacing: 1px; margin-top: .25rem; }
+
+    /* ── SECTION SHARED ───────────────────────────── */
+    section { padding: 90px 5%; }
+    .section-tag { color: var(--teal); font-size: .8rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin-bottom: .5rem; }
+    .section-title { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800; color: var(--navy); margin-bottom: .75rem; }
+    .section-sub { color: #666; line-height: 1.7; max-width: 640px; margin-bottom: 2.5rem; }
+    .divider { width: 50px; height: 4px; background: var(--teal); border-radius: 2px; margin-bottom: 2rem; }
+
+    /* ── INTRO STRIP (Home) ───────────────────────── */
+    #intro { background: var(--gray); }
+    .intro-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+    @media(max-width:768px){ .intro-grid { grid-template-columns: 1fr; } }
+
+    .services-table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+    .services-table th {
+      background: var(--navy); color: var(--white);
+      padding: .75rem 1rem; text-align: left; font-size: .85rem; letter-spacing: .5px;
+    }
+    .services-table td { padding: .7rem 1rem; border-bottom: 1px solid #e0e8f0; font-size: .9rem; }
+    .services-table tr:nth-child(even) td { background: #edf3fa; }
+    .services-table td:first-child { font-weight: 600; color: var(--navy); }
+
+    .why-list { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin-top: 1rem; }
+    .why-list li { display: flex; align-items: center; gap: .5rem; font-size: .9rem; }
+    .why-list li::before { content: '✓'; color: var(--teal); font-weight: 800; font-size: 1rem; }
+
+    /* ── ABOUT ────────────────────────────────────── */
+    #about { background: var(--white); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
+    @media(max-width:768px){ .about-grid { grid-template-columns: 1fr; } }
+
+    .vm-card {
+      background: var(--gray); border-left: 4px solid var(--teal);
+      padding: 1.5rem; border-radius: 0 8px 8px 0; margin-bottom: 1.2rem;
+    }
+    .vm-card h4 { color: var(--navy); font-size: 1rem; margin-bottom: .5rem; }
+    .vm-card p, .vm-card li { color: #555; font-size: .9rem; line-height: 1.6; }
+    .vm-card ul { padding-left: 1.2rem; }
+
+    .values-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem; }
+    .value-card {
+      background: var(--gray); padding: 1.2rem 1.4rem; border-radius: 8px;
+      border-top: 3px solid var(--teal);
+    }
+    .value-card h4 { color: var(--navy); font-size: .95rem; margin-bottom: .4rem; }
+    .value-card p { font-size: .85rem; color: #666; line-height: 1.5; }
+
+    /* ── SOLUTIONS ────────────────────────────────── */
+    #solutions { background: var(--gray); }
+    .solutions-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+    .sol-card {
+      background: var(--white); border-radius: 10px; overflow: hidden;
+      box-shadow: 0 2px 16px rgba(0,0,0,.07); transition: transform .2s, box-shadow .2s;
+    }
+    .sol-card:hover { transform: translateY(-4px); box-shadow: 0 8px 32px rgba(0,0,0,.12); }
+    .sol-card-header {
+      background: var(--navy); padding: 1.2rem 1.5rem;
+      display: flex; align-items: center; gap: .75rem;
+    }
+    .sol-icon { font-size: 1.5rem; }
+    .sol-card-header h3 { color: var(--white); font-size: 1rem; font-weight: 700; }
+    .sol-card-body { padding: 1.4rem 1.5rem; }
+    .sol-card-body ul { list-style: none; }
+    .sol-card-body li {
+      padding: .4rem 0; border-bottom: 1px solid #f0f4f8; font-size: .88rem; color: #555;
+      display: flex; align-items: center; gap: .5rem;
+    }
+    .sol-card-body li:last-child { border-bottom: none; }
+    .sol-card-body li::before { content: '›'; color: var(--teal); font-weight: 800; font-size: 1.1rem; }
+
+    /* ── TEAM ─────────────────────────────────────── */
+    #team { background: var(--white); }
+    .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; }
+    .team-card {
+      text-align: center; background: var(--gray); border-radius: 10px;
+      padding: 2rem 1.5rem; transition: transform .2s;
+    }
+    .team-card:hover { transform: translateY(-4px); }
+    .avatar {
+      width: 90px; height: 90px; border-radius: 50%; margin: 0 auto 1rem;
+      background: var(--navy); display: flex; align-items: center; justify-content: center;
+      font-size: 2rem; border: 3px solid var(--teal);
+    }
+    .team-card h3 { font-size: .95rem; font-weight: 700; color: var(--navy); margin-bottom: .3rem; }
+    .team-role { font-size: .8rem; color: var(--teal); font-weight: 600; text-transform: uppercase; letter-spacing: .5px; margin-bottom: .8rem; }
+    .team-skills { list-style: none; }
+    .team-skills li { font-size: .82rem; color: #666; padding: .25rem 0; border-bottom: 1px solid #e8eef4; }
+    .team-skills li:last-child { border-bottom: none; }
+
+    .staffing-table { width: 100%; border-collapse: collapse; margin-top: 2rem; }
+    .staffing-table th { background: var(--navy); color: var(--white); padding: .75rem 1rem; font-size: .85rem; text-align: left; }
+    .staffing-table td { padding: .7rem 1rem; border-bottom: 1px solid #e0e8f0; font-size: .88rem; }
+    .staffing-table tr:nth-child(even) td { background: #edf3fa; }
+    .staffing-table td:first-child { font-weight: 600; color: var(--navy); }
+
+    /* ── CONTACT ──────────────────────────────────── */
+    #contact { background: var(--navy); }
+    #contact .section-title { color: var(--white); }
+    #contact .section-sub { color: #8baac8; }
+    #contact .section-tag { color: var(--teal); }
+
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 3rem; }
+    @media(max-width:768px){ .contact-grid { grid-template-columns: 1fr; } }
+
+    .contact-info { display: flex; flex-direction: column; gap: 1.4rem; }
+    .contact-item { display: flex; gap: 1rem; align-items: flex-start; }
+    .contact-icon {
+      width: 44px; height: 44px; border-radius: 8px; background: rgba(0,188,212,.15);
+      border: 1px solid rgba(0,188,212,.3); display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem; flex-shrink: 0;
+    }
+    .contact-item h4 { color: var(--teal); font-size: .8rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: .3rem; }
+    .contact-item p { color: #8baac8; font-size: .9rem; line-height: 1.5; }
+
+    .hours-table { width: 100%; border-collapse: collapse; margin-top: 1.5rem; }
+    .hours-table td { padding: .5rem 0; font-size: .88rem; color: #8baac8; border-bottom: 1px solid rgba(255,255,255,.06); }
+    .hours-table td:first-child { color: var(--white); font-weight: 600; }
+
+    .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    @media(max-width:500px){ .form-row { grid-template-columns: 1fr; } }
+    .contact-form input,
+    .contact-form textarea,
+    .contact-form select {
+      width: 100%; padding: .85rem 1rem; border-radius: 6px;
+      border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.07);
+      color: var(--white); font-size: .9rem; font-family: inherit;
+      outline: none; transition: border-color .2s;
+    }
+    .contact-form input::placeholder,
+    .contact-form textarea::placeholder { color: #6a8fb0; }
+    .contact-form input:focus,
+    .contact-form textarea:focus { border-color: var(--teal); }
+    .contact-form textarea { resize: vertical; min-height: 120px; }
+    .btn-submit {
+      background: var(--teal); color: var(--white); padding: .9rem;
+      border: none; border-radius: 6px; font-size: .95rem; font-weight: 700;
+      cursor: pointer; transition: background .2s, transform .2s;
+    }
+    .btn-submit:hover { background: #00a5ba; transform: translateY(-2px); }
+
+    /* ── FOOTER ───────────────────────────────────── */
+    footer {
+      background: #0d1f30; padding: 1.5rem 5%; text-align: center;
+      color: #4a6a85; font-size: .85rem;
+    }
+    footer span { color: var(--teal); }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════ NAV ═══════════════════ -->
+<nav>
+  <div class="nav-logo">HANA<span>TECH</span></div>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#solutions">Our Solutions</a></li>
+    <li><a href="#team">Our Team</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ═══════════════════ HERO ═══════════════════ -->
+<section id="home">
+  <div class="hero-content">
+    <div class="hero-badge">RFP # TF-IOT26-01 &nbsp;|&nbsp; Preliminary Proposal</div>
+    <h1>Smart Manufacturing<br>Through <span>iP2MS</span> Technology</h1>
+    <p>HANATECH delivers the Integrated Plant Predictive Maintenance System — a real-time IoT monitoring and fault detection platform purpose-built for industrial production lines.</p>
+    <div class="hero-btns">
+      <a href="#solutions" class="btn-primary">Explore Solutions</a>
+      <a href="#contact" class="btn-secondary">Contact Us</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">4+</div><div class="stat-label">Projects Completed</div></div>
+      <div class="stat"><div class="stat-num">4+</div><div class="stat-label">Trusted Clients</div></div>
+      <div class="stat"><div class="stat-num">7</div><div class="stat-label">iP2MS Core Modules</div></div>
+      <div class="stat"><div class="stat-num">99.5%</div><div class="stat-label">System Uptime</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ INTRO ════════════════════ -->
+<section id="intro">
+  <div class="intro-grid">
+    <div>
+      <div class="section-tag">Who We Are</div>
+      <h2 class="section-title">HANATECH</h2>
+      <div class="divider"></div>
+      <p class="section-sub">Founded in 2022, HANATECH specializes in Industrial IoT, PLC Automation, Smart Dashboard Systems, and Predictive Maintenance Solutions. We help manufacturers improve visibility, reduce downtime, and future-proof operations through Industry 4.0 technologies.</p>
+      <table class="services-table">
+        <thead><tr><th>Service</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td>PLC Automation</td><td>OMRON PLC programming &amp; sensor integration</td></tr>
+          <tr><td>IoT Monitoring</td><td>Real-time MQTT-based sensor data acquisition</td></tr>
+          <tr><td>Dashboard Analytics</td><td>Node-RED role-based monitoring dashboards</td></tr>
+          <tr><td>Database Solutions</td><td>MySQL historian &amp; structured data storage</td></tr>
+          <tr><td>Alert Systems</td><td>Threshold-based fault detection &amp; notifications</td></tr>
+          <tr><td>iP2MS Platform</td><td>End-to-end predictive maintenance system</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <div class="section-tag">Why Choose Us</div>
+      <h2 class="section-title">Our Advantage</h2>
+      <div class="divider"></div>
+      <ul class="why-list">
+        <li>Industry 4.0 Ready Platform</li>
+        <li>Proven iP2MS Deployment</li>
+        <li>Real-Time Monitoring</li>
+        <li>Scalable Architecture</li>
+        <li>OMRON PLC Expertise</li>
+        <li>Role-Based Dashboard</li>
+        <li>GMP-Compliant Design</li>
+        <li>Local Malaysian Team</li>
+        <li>AI Analytics Roadmap</li>
+        <li>Full Technical Support</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ ABOUT ════════════════════ -->
+<section id="about">
+  <div class="section-tag">About Us</div>
+  <h2 class="section-title">Company Overview</h2>
+  <div class="divider"></div>
+  <div class="about-grid">
+    <div>
+      <p class="section-sub">HANATECH is a technology-driven company focused on Industrial IoT and Predictive Maintenance Solutions. Our expertise integrates PLC automation, MQTT communication, Node-RED processing, MySQL data management, and smart dashboards into one unified iP2MS ecosystem.</p>
+      <div class="vm-card">
+        <h4>🎯 Vision</h4>
+        <p>To become a leading Industrial IoT and Smart Manufacturing Solution Provider in Malaysia, enabling data-driven predictive maintenance across all production sectors.</p>
+      </div>
+      <div class="vm-card">
+        <h4>🚀 Mission</h4>
+        <ul>
+          <li>Deliver innovative IoT-based automation solutions</li>
+          <li>Enhance industrial productivity and equipment uptime</li>
+          <li>Support Industry 4.0 digital transformation</li>
+          <li>Provide reliable technical support and system maintenance</li>
+        </ul>
+      </div>
+    </div>
+    <div>
+      <div class="section-tag">Core Values</div>
+      <div class="values-grid">
+        <div class="value-card">
+          <h4>⚡ Innovation</h4>
+          <p>Continuously developing smarter IoT and automation solutions for industrial environments.</p>
+        </div>
+        <div class="value-card">
+          <h4>🔒 Reliability</h4>
+          <p>Building dependable systems with 99.5% uptime SLA and redundant data pipelines.</p>
+        </div>
+        <div class="value-card">
+          <h4>🏆 Excellence</h4>
+          <p>Delivering quality engineering from PLC wiring through to dashboard deployment.</p>
+        </div>
+        <div class="value-card">
+          <h4>🤝 Integrity</h4>
+          <p>Maintaining transparent, professional practices with every client engagement.</p>
+        </div>
+      </div>
+      <div style="margin-top:1.5rem; background:var(--gray); border-radius:8px; padding:1.4rem;">
+        <div class="section-tag">Our Track Record</div>
+        <p style="font-size:.9rem; color:#555; line-height:1.6;">Since 2022, HANATECH has completed IoT projects for clients in the <strong>electronics</strong>, <strong>semiconductor</strong>, and <strong>automotive</strong> sectors across Penang, Shah Alam, Perak, and Johor — now expanding into pharmaceutical manufacturing with TnH Sdn Bhd.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ SOLUTIONS ════════════════ -->
+<section id="solutions">
+  <div class="section-tag">Our Solutions</div>
+  <h2 class="section-title">iP2MS Core Modules</h2>
+  <div class="divider"></div>
+  <p class="section-sub">The Integrated Plant Predictive Maintenance System is built on 6 modular solution pillars, each deployable independently or as a complete end-to-end platform.</p>
+  <div class="solutions-grid">
+    <div class="sol-card">
+      <div class="sol-card-header"><span class="sol-icon">⚙️</span><h3>PLC Automation &amp; Data Acquisition</h3></div>
+      <div class="sol-card-body"><ul>
+        <li>OMRON PLC programming (CP1E / CJ2M)</li>
+        <li>Analog &amp; digital sensor integration</li>
+        <li>I/O mapping and IO list documentation</li>
+        <li>Vibration, temperature, current monitoring</li>
+        <li>Production count via pulse signal</li>
+      </ul></div>
+    </div>
+    <div class="sol-card">
+      <div class="sol-card-header"><span class="sol-icon">📡</span><h3>MQTT IoT Communication</h3></div>
+      <div class="sol-card-body"><ul>
+        <li>Eclipse Mosquitto broker setup</li>
+        <li>TLS/SSL secured MQTT (MQTTS)</li>
+        <li>Structured JSON payload per device</li>
+        <li>Topic-based device routing</li>
+        <li>1-second publish interval</li>
+      </ul></div>
+    </div>
+    <div class="sol-card">
+      <div class="sol-card-header"><span class="sol-icon">🔀</span><h3>Node-RED Processing Engine</h3></div>
+      <div class="sol-card-body"><ul>
+        <li>Flow-based data parsing &amp; routing</li>
+        <li>Threshold-based fault detection logic</li>
+        <li>Alert escalation flow management</li>
+        <li>Modular tabs: data, alerts, reports</li>
+        <li>Admin-configurable thresholds via UI</li>
+      </ul></div>
+    </div>
+    <div class="sol-card">
+      <div class="sol-card-header"><span class="sol-icon">🗄️</span><h3>MySQL Data Management</h3></div>
+      <div class="sol-card-body"><ul>
+        <li>Relational historian schema design</li>
+        <li>Sensor readings with ms timestamps</li>
+        <li>Fault log &amp; alarm event tables</li>
+        <li>2-year retention with auto-archival</li>
+        <li>RBAC service account access control</li>
+      </ul></div>
+    </div>
+    <div class="sol-card">
+      <div class="sol-card-header"><span class="sol-icon">📊</span><h3>Role-Based Smart Dashboard</h3></div>
+      <div class="sol-card-body"><ul>
+        <li>Admin: full system &amp; user management</li>
+        <li>Operator: KPIs, output, shift targets</li>
+        <li>Maintenance: health trends &amp; fault log</li>
+        <li>Live gauges, trend charts, alarm banner</li>
+        <li>PDF/CSV shift &amp; maintenance reports</li>
+      </ul></div>
+    </div>
+    <div class="sol-card">
+      <div class="sol-card-header"><span class="sol-icon">🤖</span><h3>AI Predictive Analytics (Phase 2)</h3></div>
+      <div class="sol-card-body"><ul>
+        <li>Vibration FFT bearing degradation analysis</li>
+        <li>Motor current signature analysis (MCSA)</li>
+        <li>Remaining Useful Life (RUL) estimation</li>
+        <li>Anomaly detection via Isolation Forest</li>
+        <li>ML model integration via Node-RED node</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ TEAM ══════════════════════ -->
+<style>
+  /* Org chart tree */
+  .org-wrap { display:flex; flex-direction:column; align-items:center; gap:0; margin-bottom:3rem; }
+
+  /* Level rows */
+  .org-level { display:flex; justify-content:center; gap:3rem; position:relative; }
+  .org-level + .org-level { margin-top:0; }
+
+  /* Connector lines */
+  .org-connector-v {
+    width:2px; height:48px; background:var(--blue); margin:0 auto;
+  }
+  .org-connector-h {
+    display:flex; justify-content:center; align-items:flex-start;
+    position:relative; width:520px; height:48px;
+  }
+  .org-connector-h::before {
+    content:''; position:absolute; top:0; left:50%; transform:translateX(-50%);
+    width:2px; height:24px; background:var(--blue);
+  }
+  .org-connector-h::after {
+    content:''; position:absolute; top:24px; left:calc(50% - 180px);
+    width:360px; height:2px; background:var(--blue);
+  }
+  .org-connector-h .branch-l,
+  .org-connector-h .branch-r {
+    position:absolute; top:24px; width:2px; height:24px; background:var(--blue);
+  }
+  .org-connector-h .branch-l { left:calc(50% - 180px); }
+  .org-connector-h .branch-r { right:calc(50% - 180px); }
+
+  /* Member card */
+  .org-card {
+    background:var(--white); border-radius:12px; width:220px;
+    box-shadow:0 4px 18px rgba(0,0,0,.10); overflow:hidden;
+    border-top:4px solid var(--blue); text-align:center;
+  }
+  .org-card.top-card { border-top-color:var(--teal); }
+
+  .org-photo {
+    width:120px; height:120px; border-radius:50%; margin:1.2rem auto .6rem; overflow:hidden;
+    background:var(--navy); border:3px solid var(--teal);
+    display:flex; align-items:center; justify-content:center; font-size:2rem;
+    overflow:hidden;
+  }
+  .org-photo img { width:100%; height:100%; object-fit:cover; border-radius:50%; object-position:center 15%; transform:scale(1.4); transform-origin:center 20%; }
+  .org-card h3 { font-size:.85rem; font-weight:700; color:var(--navy); padding:0 .8rem; line-height:1.3; }
+  .org-card .org-role {
+    font-size:.75rem; color:var(--teal); font-weight:600;
+    text-transform:uppercase; letter-spacing:.5px; margin:.3rem 0 .8rem;
+  }
+  .org-skills {
+    background:var(--navy); padding:.7rem 1rem; text-align:left;
+  }
+  .org-skills span {
+    display:block; font-size:.75rem; color:#a0c0e0; padding:.2rem 0;
+    border-bottom:1px solid rgba(255,255,255,.07);
+  }
+  .org-skills span:last-child { border-bottom:none; }
+  .org-skills span::before { content:'• '; color:var(--teal); }
+</style>
+
+<section id="team">
+  <div class="section-tag">Our Team</div>
+  <h2 class="section-title">Organisation Chart</h2>
+  <div class="divider"></div>
+  <p class="section-sub">HANATECH's iP2MS project team — structured for end-to-end delivery from PLC automation through to IoT software development and project management.</p>
+
+  <!-- ORG CHART -->
+  <div class="org-wrap">
+
+    <!-- Level 1: Hazim (top) -->
+    <div class="org-level">
+      <div class="org-card top-card">
+        <div class="org-photo"><img src="HAZIM.png" alt="Ahmad Hazim Aiman Bin Hapilanzani"></div>
+        <h3>Ahmad Hazim Aiman Bin Hapilanzani</h3>
+        <div class="org-role">Lead Automation Engineer</div>
+        <div class="org-skills">
+          <span>PLC Programming</span>
+          <span>Sensor Integration</span>
+          <span>Industrial Electrical Safety</span>
+          <span>Safety Risk Assessment</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="org-connector-v"></div>
+
+    <!-- Level 2: Naufal (PM) -->
+    <div class="org-level">
+      <div class="org-card">
+        <div class="org-photo"><img src="NAUFAL.png" alt="Muhammad Naufal Bin Mohammad Zakri"></div>
+        <h3>Muhammad Naufal Bin Mohammad Zakri</h3>
+        <div class="org-role">Project Manager</div>
+        <div class="org-skills">
+          <span>Project Planning</span>
+          <span>Risk Management</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- H-connector -->
+    <div class="org-connector-h">
+      <div class="branch-l"></div>
+      <div class="branch-r"></div>
+    </div>
+
+    <!-- Level 3: Alif + Husin -->
+    <div class="org-level">
+      <div class="org-card">
+        <div class="org-photo"><img src="ALIF.png" alt="Muhammad Alif Danial Bin Fazli Nor"></div>
+        <h3>Muhammad Alif Danial Bin Fazli Nor</h3>
+        <div class="org-role">IoT &amp; Software Developer</div>
+        <div class="org-skills">
+          <span>Node-RED</span>
+          <span>MQTT Protocols</span>
+          <span>MySQL Database Management</span>
+          <span>Data Visualization</span>
+        </div>
+      </div>
+      <div class="org-card">
+        <div class="org-photo"><img src="HUSIN.png" alt="Husin Bin Hamdan"></div>
+        <h3>Husin Bin Hamdan</h3>
+        <div class="org-role">Automation Engineer</div>
+        <div class="org-skills">
+          <span>Node-RED</span>
+          <span>MQTT Protocols</span>
+          <span>MySQL Database Management</span>
+          <span>Data Visualization</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ═══════════════════ CONTACT ═══════════════════ -->
+<section id="contact">
+  <div class="section-tag">Get In Touch</div>
+  <h2 class="section-title">Contact Us</h2>
+  <div class="divider"></div>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div>
+          <h4>Address</h4>
+          <p>HANATECH<br>No 56, Taman Sains Selangor<br>47810 Petaling Jaya, Selangor</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">✉️</div>
+        <div>
+          <h4>Email</h4>
+          <p>info@hanatech.my</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🏭</div>
+        <div>
+          <h4>Client Site</h4>
+          <p>TnH Sdn Bhd<br>No 1, Jalan P/1A, Kawasan Perindustrian Bangi<br>43650 Bandar Baru Bangi, Selangor</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📄</div>
+        <div>
+          <h4>RFP Reference</h4>
+          <p>RFP # TF-IOT26-01<br>Preliminary Proposal — 22 April 2026</p>
+        </div>
+      </div>
+      <table class="hours-table">
+        <tr><td>Monday – Friday</td><td>9:00 AM – 6:00 PM</td></tr>
+        <tr><td>Saturday</td><td>9:00 AM – 1:00 PM</td></tr>
+        <tr><td>Sunday</td><td>Closed</td></tr>
+      </table>
+    </div>
+
+    <form class="contact-form" onsubmit="return false;">
+      <div class="form-row">
+        <input type="text" placeholder="Full Name" />
+        <input type="text" placeholder="Company Name" />
+      </div>
+      <div class="form-row">
+        <input type="email" placeholder="Email Address" />
+        <input type="tel" placeholder="Phone Number" />
+      </div>
+      <input type="text" placeholder="Subject" />
+      <textarea placeholder="Your message..."></textarea>
+      <button type="submit" class="btn-submit">Submit Inquiry</button>
+    </form>
+  </div>
+</section>
+
+<!-- ═══════════════════ FOOTER ════════════════════ -->
+<footer>
+  <p>© 2026 <span>HANATECH</span> — iP2MS Smart Manufacturing Solutions &nbsp;|&nbsp; RFP # TF-IOT26-01 &nbsp;|&nbsp; TnH Sdn Bhd, Bangi, Selangor</p>
+</footer>
+
+</body>
+</html>
